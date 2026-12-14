@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Couch | Консалтинг и аналитика рынка недвижимости</title>
+<meta name="description" content="Консалтинг в сфере недвижимости: анализ наиболее эффективного использования участка, финансовое моделирование, ценообразование, план продаж. Россия, Узбекистан, Грузия, Саудовская Аравия.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23132A2A'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='15' fill='%23D9C9A3' text-anchor='middle'%3EEC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C2321;
+  --ink-soft:#4C5653;
+  --paper:#FAF8F4;
+  --paper-2:#F1EDE5;
+  --deep:#132A2A;
+  --deep-2:#1C3A38;
+  --accent:#B49A66;
+  --accent-soft:#D9C9A3;
+  --line:#DED8CC;
+  --maxw:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+h1,h2,h3,.serif{font-family:'Lora',Georgia,serif;font-weight:500;line-height:1.25}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:18px}
+section{padding:96px 0}
+.section-title{font-size:clamp(28px,3.6vw,40px);margin-bottom:16px;letter-spacing:-.01em}
+.section-lead{color:var(--ink-soft);max-width:640px;font-size:17px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:38px;height:38px;background:var(--deep);color:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:15px;letter-spacing:.04em}
+.brand-name{font-family:'Lora',serif;font-size:17px;letter-spacing:.14em;text-transform:uppercase}
+.brand-name small{display:block;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.18em;color:var(--ink-soft);text-transform:none;margin-top:1px}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{text-decoration:none;font-size:14px;color:var(--ink-soft);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:inline-block;background:var(--deep);color:#fff;text-decoration:none;font-size:14px;padding:10px 22px;transition:background .2s}
+.nav-cta:hover{background:var(--deep-2)}
+.burger{display:none;background:none;border:none;font-size:26px;cursor:pointer;color:var(--ink)}
+
+/* hero */
+.hero{background:var(--deep);color:#EDE9DF;padding:110px 0 100px;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.015em;color:#F5F2EA}
+.hero h1 em{font-style:italic;color:var(--accent-soft)}
+.hero p.sub{margin:26px 0 38px;font-size:18px;color:#C9C4B6;max-width:560px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-size:15px;font-weight:500;padding:15px 30px;transition:all .2s}
+.btn-gold{background:var(--accent);color:var(--deep)}
+.btn-gold:hover{background:var(--accent-soft)}
+.btn-ghost{border:1px solid rgba(237,233,223,.35);color:#EDE9DF}
+.btn-ghost:hover{border-color:var(--accent-soft);color:var(--accent-soft)}
+.hero-facts{display:grid;gap:26px;border-left:1px solid rgba(237,233,223,.18);padding-left:40px}
+.fact b{display:block;font-family:'Lora',serif;font-size:30px;font-weight:500;color:var(--accent-soft)}
+.fact span{font-size:13.5px;color:#B9B4A6}
+.hero-chart{position:absolute;right:-40px;bottom:-10px;width:620px;opacity:.16;z-index:1;pointer-events:none}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.about-text p{color:var(--ink-soft);margin-bottom:18px;font-size:16.5px}
+.about-text p:first-of-type{color:var(--ink);font-size:19px;font-family:'Lora',serif}
+.about-points{display:grid;gap:0;border-top:1px solid var(--line)}
+.point{padding:22px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:baseline}
+.point i{font-family:'Lora',serif;font-style:normal;color:var(--accent);font-size:15px;min-width:28px}
+.point div b{display:block;font-weight:600;font-size:15.5px;margin-bottom:4px}
+.point div span{color:var(--ink-soft);font-size:14.5px}
+
+/* services */
+.services{background:var(--paper-2)}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.svc{background:var(--paper);padding:34px 28px;transition:background .2s;display:flex;flex-direction:column;gap:12px;min-height:230px}
+.svc:hover{background:#fff}
+.svc .num{font-family:'Lora',serif;color:var(--accent);font-size:14px}
+.svc h3{font-size:18.5px;font-weight:600;font-family:'Inter',sans-serif;letter-spacing:-.01em}
+.svc p{color:var(--ink-soft);font-size:14px;line-height:1.55}
+
+/* geo */
+.geo .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.geo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:56px}
+.geo-card{border:1px solid var(--line);padding:36px 36px 32px;background:#fff;position:relative}
+.geo-card::before{content:"";position:absolute;top:0;left:0;width:48px;height:3px;background:var(--accent)}
+.geo-card h3{font-size:22px;margin-bottom:12px}
+.geo-card p{color:var(--ink-soft);font-size:15px}
+.geo-note{margin-top:34px;padding:26px 32px;background:var(--deep);color:#D8D3C5;font-size:15px}
+.geo-note b{color:var(--accent-soft);font-weight:500}
+
+/* process */
+.process{background:var(--deep);color:#EDE9DF}
+.process .eyebrow{color:var(--accent-soft)}
+.process .section-lead{color:#B9B4A6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:60px}
+.step{border-top:1px solid rgba(237,233,223,.2);padding-top:26px}
+.step .num{font-family:'Lora',serif;font-size:15px;color:var(--accent-soft);display:block;margin-bottom:14px}
+.step h3{font-size:20px;color:#F5F2EA;margin-bottom:12px}
+.step p{color:#B9B4A6;font-size:14.5px}
+.process-footer{margin-top:60px;font-family:'Lora',serif;font-size:19px;color:#D8D3C5;max-width:720px}
+
+/* deliverables */
+.deliv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.deliv{border-top:2px solid var(--deep);padding-top:22px}
+.deliv h3{font-size:17px;font-family:'Inter',sans-serif;font-weight:600;margin-bottom:10px}
+.deliv p{color:var(--ink-soft);font-size:14.5px}
+
+/* contact */
+.contact{background:var(--paper-2)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.contact-list{display:grid;gap:4px;margin-top:40px}
+.c-row{display:flex;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.c-row .lbl{min-width:110px;color:var(--ink-soft);font-size:13px;text-transform:uppercase;letter-spacing:.08em;padding-top:2px}
+.c-row a{text-decoration:none;font-weight:500}
+.c-row a:hover{color:var(--accent)}
+.contact-ctas{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.cta-big{display:flex;align-items:center;justify-content:space-between;text-decoration:none;border:1px solid var(--ink);padding:22px 28px;font-size:16px;font-weight:500;transition:all .2s}
+.cta-big span.arr{font-family:'Lora',serif}
+.cta-big:hover{background:var(--deep);color:#fff;border-color:var(--deep)}
+.cta-big.primary{background:var(--deep);color:#fff;border-color:var(--deep)}
+.cta-big.primary:hover{background:var(--deep-2)}
+.contact-note{font-size:13px;color:var(--ink-soft);margin-top:10px}
+
+/* footer */
+footer{background:var(--deep);color:#8F9B96;padding:34px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#C9C4B6;text-decoration:none}
+
+@media (max-width:960px){
+  section{padding:70px 0}
+  .hero .wrap{grid-template-columns:1fr;gap:50px}
+  .hero-facts{grid-template-columns:repeat(3,1fr);border-left:none;padding-left:0;border-top:1px solid rgba(237,233,223,.18);padding-top:30px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .about .wrap,.contact .wrap{grid-template-columns:1fr;gap:50px}
+  .geo-grid{grid-template-columns:1fr}
+  .steps,.deliv-grid{grid-template-columns:1fr;gap:28px}
+  .nav-links{display:none}
+  .burger{display:block}
+  .nav-links.open{display:flex;position:absolute;top:68px;left:0;right:0;background:var(--paper);flex-direction:column;padding:20px 24px;gap:16px;border-bottom:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .services-grid{grid-template-columns:1fr}
+  .hero-facts{grid-template-columns:1fr;gap:18px}
+  .nav-cta{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">EC</span>
+      <span class="brand-name">Easy Couch<small>аналитика недвижимости</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">О компании</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#geo">География</a></li>
+      <li><a href="#process">Этапы работы</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Связаться с нами</a>
+    <button class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Меню">≡</button>
+  </div>
+</header>
+
+<section class="hero" id="top" style="padding-top:110px">
+  <svg class="hero-chart" viewBox="0 0 620 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <polyline points="0,260 70,240 140,250 210,200 280,210 350,160 420,170 490,110 560,120 620,60" stroke="#D9C9A3" stroke-width="2"/>
+    <polyline points="0,280 70,270 140,265 210,245 280,240 350,215 420,205 490,180 560,165 620,140" stroke="#D9C9A3" stroke-width="1" stroke-dasharray="4 6"/>
+    <g stroke="#D9C9A3" stroke-width="1" opacity=".35">
+      <line x1="0" y1="60" x2="620" y2="60"/><line x1="0" y1="140" x2="620" y2="140"/><line x1="0" y1="220" x2="620" y2="220"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Консалтинговая компания</div>
+      <h1>Консалтинг и аналитика <em>рынка недвижимости</em></h1>
+      <p class="sub">Аналитическое сопровождение девелоперских проектов на любом этапе: анализ участка, финансовое моделирование, ценообразование, план продаж.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#contact">Запросить консультацию</a>
+        <a class="btn btn-ghost" href="#services">Перечень услуг</a>
+      </div>
+    </div>
+    <div class="hero-facts">
+      <div class="fact"><b>15+</b><span>лет опыта профессионалов компании на рынке недвижимости</span></div>
+      <div class="fact"><b>4</b><span>страны присутствия: Россия, Узбекистан, Грузия, Саудовская Аравия</span></div>
+      <div class="fact"><b>8</b><span>направлений услуг, от анализа участка до аудита отдела продаж</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-text">
+      <div class="eyebrow">О компании</div>
+      <h2 class="section-title">Опыт более 15 лет на рынке недвижимости</h2>
+      <p>Easy Couch предоставляет консалтинговые услуги в сфере недвижимости. Компания объединяет профессионалов с опытом более 15 лет на рынке.</p>
+      <p>Мы успешно работали с жилой, офисной, складской и торговой недвижимостью, сотрудничая как с российскими, так и с международными компаниями.</p>
+      <p>Мы стремимся предлагать эффективные решения, основанные на глубоких знаниях рынка и индивидуальном подходе к каждому клиенту.</p>
+    </div>
+    <div>
+      <div class="about-points">
+        <div class="point"><i>01</i><div><b>Основные классы недвижимости</b><span>жилая, офисная, складская и торговая недвижимость</span></div></div>
+        <div class="point"><i>02</i><div><b>Российский и международный опыт</b><span>сотрудничество с российскими и международными компаниями</span></div></div>
+        <div class="point"><i>03</i><div><b>Актуальные данные рынка</b><span>данные по трендам, ценам и инвестиционным возможностям в четырёх странах</span></div></div>
+        <div class="point"><i>04</i><div><b>Индивидуальный подход</b><span>решения, основанные на глубоких знаниях рынка и задачах клиента</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="eyebrow">Услуги</div>
+    <h2 class="section-title">Направления работы</h2>
+    <p class="section-lead">Услуги оказываются отдельно или в составе комплексного аналитического сопровождения проекта.</p>
+    <div class="services-grid">
+      <div class="svc"><span class="num">01</span><h3>Анализ наиболее эффективного использования участка</h3><p>Определение продукта, класса и формата застройки, обеспечивающих наибольшую отдачу с учётом локации, спроса и ограничений.</p></div>
+      <div class="svc"><span class="num">02</span><h3>Финансовое моделирование</h3><p>Построение финансовой модели проекта: выручка, себестоимость, график поступлений, анализ чувствительности к цене и темпам продаж.</p></div>
+      <div class="svc"><span class="num">03</span><h3>Выявление тенденций и инсайтов</h3><p>Анализ тенденций спроса и предложения на основе актуальных данных рынка.</p></div>
+      <div class="svc"><span class="num">04</span><h3>Анализ целевой аудитории</h3><p>Определение структуры спроса, мотивов и платёжеспособности покупателей. Выводы для продукта и маркетинга.</p></div>
+      <div class="svc"><span class="num">05</span><h3>Рекомендации по продукту</h3><p>Квартирография, площади, отделка, места общего пользования и дополнительные опции в соответствии со спросом локации.</p></div>
+      <div class="svc"><span class="num">06</span><h3>Ценообразование</h3><p>Определение стартовых цен, системы повышений и скидок, формирование прайс-листа по лотам.</p></div>
+      <div class="svc"><span class="num">07</span><h3>План продаж</h3><p>Темпы и структура продаж по стадиям проекта, увязанные с финансовой моделью и графиком строительства.</p></div>
+      <div class="svc"><span class="num">08</span><h3>Аудит отдела продаж</h3><p>Независимая оценка работы коммерческого блока: воронка, конверсия, стандарты работы. Рекомендации по повышению эффективности.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="geo" id="geo">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Рынки</div>
+        <h2 class="section-title">География присутствия</h2>
+        <p class="section-lead">Мы обладаем актуальными и точными данными о рынке недвижимости в четырёх странах и предоставим данные по трендам, ценам и инвестиционным возможностям в каждом из регионов.</p>
+      </div>
+    </div>
+    <div class="geo-grid">
+      <div class="geo-card"><h3>Россия</h3><p>Данные по трендам, ценам и инвестиционным возможностям. Аналитическое сопровождение проектов от выбора участка до аудита отдела продаж.</p></div>
+      <div class="geo-card"><h3>Узбекистан</h3><p>Данные по трендам, ценам и инвестиционным возможностям для запуска и развития девелоперских проектов.</p></div>
+      <div class="geo-card"><h3>Грузия</h3><p>Данные по трендам, ценам и инвестиционным возможностям для оценки сегментов рынка, выбора продукта и ценовой политики.</p></div>
+      <div class="geo-card"><h3>Саудовская Аравия</h3><p>Данные по трендам, ценам и инвестиционным возможностям для оценки проектов и выхода на рынок.</p></div>
+    </div>
+    <div class="geo-note"><a href="#contact" style="color:var(--accent-soft);font-weight:500">Направьте запрос</a>, чтобы уточнить состав и формат данных по интересующему вас региону.</div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="eyebrow">Этапы работы</div>
+    <h2 class="section-title">Аналитическое сопровождение на любом этапе проекта</h2>
+    <p class="section-lead">Независимо от того, на каком этапе находится ваш проект, мы готовы оказать аналитическое сопровождение.</p>
+    <div class="steps">
+      <div class="step"><span class="num">Этап 01</span><h3>Выбор участка</h3><p>Оценка локации и ёмкости рынка, анализ наиболее эффективного использования участка, предварительная экономика проекта.</p></div>
+      <div class="step"><span class="num">Этап 02</span><h3>Разработка концепции</h3><p>Формирование продукта: класс, квартирография, позиционирование. Обоснование решений анализом спроса и конкурентного окружения, построение финансовой модели.</p></div>
+      <div class="step"><span class="num">Этап 03</span><h3>Активные продажи</h3><p>Аналитическая поддержка ценообразования и продаж: анализ конкурентного окружения, корректировка прайс-листа, план продаж, аудит отдела продаж.</p></div>
+    </div>
+    <p class="process-footer">Будь то выбор участка, разработка концепции или стадия активных продаж — мы подготовим обоснование для принятия верных решений.</p>
+  </div>
+</section>
+
+<section class="deliverables">
+  <div class="wrap">
+    <div class="eyebrow">Результаты работы</div>
+    <h2 class="section-title">Формат результата</h2>
+    <div class="deliv-grid">
+      <div class="deliv"><h3>Отчёт с выводами и рекомендациями</h3><p>Документ содержит ответы на поставленные перед исследованием вопросы.</p></div>
+      <div class="deliv"><h3>Данные и методология</h3><p>Выводы сопровождаются данными рынка и описанием методологии.</p></div>
+      <div class="deliv"><h3>Представление результатов</h3><p>Презентация результатов заказчику и ответы на вопросы по выводам.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Контакты</div>
+      <h2 class="section-title">Свяжитесь с нами</h2>
+      <p class="section-lead">Выберите удобный способ для связи, и мы постараемся оперативно вам ответить.</p>
+      <div class="contact-list">
+        <div class="c-row"><span class="lbl">Телефон</span><a href="tel:+79261374408">+7 (926) 137 44 08</a></div>
+        <div class="c-row"><span class="lbl">E-mail</span><a href="mailto:info@easycouch.ru">info@easycouch.ru</a></div>
+        <div class="c-row"><span class="lbl">Адрес</span><div>121099, г. Москва, Смоленская пл., д. 3<br>123242, г. Москва, Б. Грузинская ул., д. 12</div></div>
+        <div class="c-row"><span class="lbl">Время работы</span><div>10:00 - 19:00, без выходных</div></div>
+      </div>
+    </div>
+    <div class="contact-ctas">
+      <a class="cta-big primary" href="https://wa.me/79261374408" target="_blank" rel="noopener">Написать в WhatsApp <span class="arr">→</span></a>
+      <a class="cta-big" href="tel:+79261374408">Позвонить <span class="arr">→</span></a>
+      <a class="cta-big" href="mailto:info@easycouch.ru?subject=Запрос%20консультации">Написать по электронной почте <span class="arr">→</span></a>
+      <p class="contact-note">В обращении укажите город, объект и стадию проекта. Это ускорит подготовку ответа.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© Easy Couch, 2026. Консалтинг в сфере недвижимости.</div>
+    <div><a href="mailto:info@easycouch.ru">info@easycouch.ru</a></div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('header a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(){document.getElementById('navLinks').classList.remove('open');});
+});
+</script>
+</body>
+</html>
